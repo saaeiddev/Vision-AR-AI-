@@ -1,0 +1,66 @@
+Warning: truncated output (original token count: 1945)
+Total output lines: 99
+
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = { A10000000000000000000010 = { CreatedOnToolsVersion = 16.0; }; };
+			};
+			buildConfigurationList = A10000000000000000000020;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base, fa);
+			mainGroup = A10000000000000000000002;
+			productRefGroup = A10000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A10000000000000000000010);
+		};
+		A10000000000000000000002 /* Main group */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004 /* VisionAR */,
+				A10000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (A10000000000000000000011 /* VisionAR.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000004 /* VisionAR */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000005 /* VisionARApp.swift */,
+				A10000000000000000000006 /* Models */,
+				A10000000000000000000007 /* Services */,
+				A10000000000000000000008 /* Views */,
+				A10000000000000000000012 /* Info.plist */,
+				A10000000000000000000013 /* PrivacyInfo.xcprivacy */,
+			);
+			path = VisionAR;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 /* VisionARApp.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionARApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000006 /* Models */ = { isa = PBXGroup; children = (A10000000000000000000014 /* AnalysisModels.swift */,); path = Models; sourceTree = "<group>"; };
+		A10000000000000000000007 /* Services */ = { isa = PBXGroup; children = (A10000000000000000000015 /* AnalysisAPIClient.swift */, A10…945 tokens truncated…ocessing = 0; };
+		A10000000000000000000020 /* Project configurations */ = { isa = XCConfigurationList; buildConfigurations = (A10000000000000000000040, A10000000000000000000041,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000030 /* Target configurations */ = { isa = XCConfigurationList; buildConfigurations = (A10000000000000000000042, A10000000000000000000043,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000040 /* Debug project settings */ = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Debug; };
+		A10000000000000000000041 /* Release project settings */ = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
+		A10000000000000000000042 /* Debug target settings */ = { isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = VisionAR/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = ai.visionar.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; VISIONAR_API_URL = "http://127.0.0.1:8787"; }; name = Debug; };
+		A10000000000000000000043 /* Release target settings */ = { isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = VisionAR/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = ai.visionar.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; VISIONAR_API_URL = "https://api.example.invalid"; }; name = Release; };
+	};
+	rootObject = A10000000000000000000001;
+}

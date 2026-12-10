@@ -1,0 +1,121 @@
+Warning: truncated output (original token count: 2099)
+Total output lines: 224
+
+openapi: 3.1.0
+info:
+  title: VisionAR AI API
+  version: 0.1.0
+  description: User-initiated image explanation API. Image bytes are not persisted.
+servers:
+  - url: http://127.0.0.1:8787/api/v1
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: Service health
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, const: ok }
+                  request_id: { type: string }
+                required: [status, request_id]
+  /analyze-image:
+    post:
+      operationId: analyzeImage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeImageRequest"
+      responses:
+        "200":
+          description: Structured image explanation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResponse"
+        "400": { $ref: "#/components/responses/ClientError" }
+        "401": { $ref: "#/components/responses/AuthError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+        "502": { $ref: "#/components/responses/ProviderError" }
+  /ask-question:
+    post:
+      operationId: askQuestion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskQuestionRequest"
+      responses:
+        "200":
+          description: Evidence-aware answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnswerResponse"
+        "400": { $ref: "#/components/responses/ClientError" }
+        "401": { $ref: "#/components/responses/AuthError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+        "502": { $ref: "#/components/responses/ProviderError" }
+ …1099 tokens truncated…     type: object
+      properties:
+        scene_summary: { type: string }
+        main_object: { $ref: "#/components/schemas/MainObject" }
+        detected_components: { type: array, items: { $ref: "#/components/schemas/Component" } }
+        uncertainty_notes: { type: array, items: { type: string } }
+        request_id: { type: string }
+      required: [scene_summary, main_object, detected_components, uncertainty_notes, request_id]
+      additionalProperties: false
+    AnswerResponse:
+      type: object
+      properties:
+        answer: { type: string }
+        visible_evidence: { type: string }
+        inference_status: { type: string, enum: [directly_visible, inferred, unknown] }
+        uncertainty_notes: { type: array, items: { type: string } }
+        request_id: { type: string }
+      required: [answer, visible_evidence, inference_status, uncertainty_notes, request_id]
+      additionalProperties: false
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            request_id: { type: string }
+          required: [code, message, request_id]
+          additionalProperties: false
+      required: [error]
+      additionalProperties: false
+  responses:
+    ClientError:
+      description: Invalid request
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    AuthError:
+      description: Authentication failed
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    RateLimitError:
+      description: Rate limit reached
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    ProviderError:
+      description: Analysis provider unavailable
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+security:
+  - BearerToken: []

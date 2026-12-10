@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: ../services/api
+    env_file:
+      - ../.env
+    environment:
+      VISIONAR_HOST: 0.0.0.0
+      VISIONAR_PORT: 8787
+    ports:
+      - "8787:8787"
+
+  mcp-server:
+    build:
+      context: ../services/mcp-server
+    env_file:
+      - ../.env
+    environment:
+      VISIONAR_MCP_HOST: 0.0.0.0
+      VISIONAR_MCP_PORT: 8788
+      VISIONAR_API_URL: http://api:8787
+      VISIONAR_API_TOKEN: ${VISIONAR_API_TOKEN}
+      VISIONAR_MCP_TOKEN: ${VISIONAR_MCP_TOKEN}
+    depends_on:
+      - api
+    ports:
+      - "8788:8788"
